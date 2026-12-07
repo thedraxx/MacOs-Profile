@@ -1,14 +1,25 @@
 'use client'
 import React, { useContext } from 'react';
 import { Box, Link, Text } from '@chakra-ui/react';
-import { SiFirebase, SiMicrosoftsqlserver, SiTypescript } from 'react-icons/si'
+import { SiCsharp, SiMicrosoftsqlserver, SiPostgresql } from 'react-icons/si'
 import { FaNodeJs, FaReact } from 'react-icons/fa'
-import { SiPostgresql } from 'react-icons/si'
-import { FaPython } from 'react-icons/fa';
-import { SiCsharp } from 'react-icons/si';
-import { SiMysql } from 'react-icons/si';
-import { SiNextcloud } from 'react-icons/si';
 import { ChangeColorContext } from '@/components/context/ChangeColor';
+
+const TECHNOLOGIES = [
+    { Icon: FaReact, title: 'React.js / React Native', href: 'https://es.react.dev/' },
+    { Icon: SiMicrosoftsqlserver, title: 'SQL Server', href: 'https://learn.microsoft.com/en-us/ssms/download-sql-server-management-studio-ssms', size: '70px' },
+    { Icon: SiPostgresql, title: 'PostgreSQL', href: 'https://www.postgresql.org/' },
+    { Icon: SiCsharp, title: 'Microsoft .NET', href: 'https://dotnet.microsoft.com/es-es/' },
+    { Icon: FaNodeJs, title: 'Node.js', href: 'https://nodejs.org/en' },
+];
+
+const iconStyle: React.CSSProperties = {
+    marginLeft: "10px",
+    marginRight: "10px",
+    marginTop: "10px",
+    color: "white",
+    cursor: "pointer",
+};
 
 export const Page1 = () => {
     const { colorActive } = useContext(ChangeColorContext)
@@ -58,93 +69,14 @@ export const Page1 = () => {
                     display="flex"
                     flexDirection="row"
                 >
-
-
-                    <Link
-                        href="https://es.react.dev/"
-                    >
-
-                        <FaReact
-                            title='React.js / React Native'
-                            style={{
-                                marginLeft: "10px",
-                                marginRight: "10px",
-                                marginTop: "10px",
-                                color: "white",
-                                fontSize: "50px",
-                                cursor: "pointer"
-                            }}
-                        />
-                    </Link>
-
-
-                    <Link
-                        href="https://learn.microsoft.com/en-us/ssms/download-sql-server-management-studio-ssms"
-                    >
-
-                        <SiMicrosoftsqlserver
-                            title='SQL Server'
-                            style={{
-                                marginLeft: "10px",
-                                marginRight: "10px",
-                                marginTop: "10px",
-                                color: "white",
-                                fontSize: "70px",
-                                cursor: "pointer"
-                            }}
-                        />
-                    </Link>
-
-                    <Link
-                        href="https://www.postgresql.org/"
-                    >
-
-                        <FaPython
-                            title='PostgreSQL'
-                            style={{
-                                marginLeft: "10px",
-                                marginRight: "10px",
-                                marginTop: "10px",
-                                color: "white",
-                                fontSize: "50px",
-                                cursor: "pointer"
-                            }}
-                        />
-                    </Link>
-
-                    <Link
-
-                        href={"https://dotnet.microsoft.com/es-es/"}
-                    >
-                        <SiCsharp
-                            title='Microsoft .NET'
-                            style={{
-                                marginLeft: "10px",
-                                marginRight: "10px",
-                                marginTop: "10px",
-                                color: "white",
-                                fontSize: "50px",
-                                cursor: "pointer"
-                            }}
-                        />
-                    </Link>
-
-                    <Link
-
-                        href={"https://nodejs.org/en"}
-                    >
-                        <FaNodeJs
-                            title='Node.js'
-                            style={{
-                                marginLeft: "10px",
-                                marginRight: "10px",
-                                marginTop: "10px",
-                                color: "white",
-                                fontSize: "50px",
-                                cursor: "pointer"
-                            }}
-                        />
-                    </Link>
+                    {TECHNOLOGIES.map(({ Icon, title, href, size }) => (
+                        <Link key={title} href={href}>
+                            <Icon
+                                title={title}
+                                style={{ ...iconStyle, fontSize: size ?? "50px" }}
+                            />
+                        </Link>
+                    ))}
                 </Box>
             </Box>
         </Box>

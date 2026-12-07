@@ -1,13 +1,17 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Box, Button } from "@chakra-ui/react";
 import Image from 'next/image';
 
 const TopBar: React.FC = () => {
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
 
-  const handleFullscreenChange = () => {
-    setIsFullscreen(document.fullscreenElement !== null);
-  };
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(document.fullscreenElement !== null);
+    };
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    return () => document.removeEventListener('fullscreenchange', handleFullscreenChange);
+  }, []);
 
   const toggleFullscreen = () => {
     if (!isFullscreen) {
@@ -16,10 +20,6 @@ const TopBar: React.FC = () => {
       document.exitFullscreen();
     }
   };
-
-  if (typeof document !== 'undefined') {
-    document.addEventListener('fullscreenchange', handleFullscreenChange);
-  }
 
   return (
     <>
@@ -51,7 +51,7 @@ const TopBar: React.FC = () => {
         >
 
           <Image
-            src="/macicon.png"
+            src="/macicon.webp"
             alt="Picture of the author"
             width={20}
             height={20}
@@ -74,7 +74,7 @@ const TopBar: React.FC = () => {
 
         >
           <Image
-            src="/fullscreen.png"
+            src="/fullscreen.webp"
             alt="Picture of the author"
             width={17}
             height={17}

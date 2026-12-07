@@ -7,7 +7,7 @@ interface Props {
 }
 
 const KonamiCodePage = ({ konamiCode }: Props) => {
-    const marioGIF = 'https://media.tenor.com/q0qduzwIc7cAAAAi/mario-8bit.gif'
+    const marioGIF = '/mario.gif'
     return (
         <Box
             position={"absolute"}

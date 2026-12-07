@@ -1,32 +1,35 @@
-import { ShowFolderState } from './';
+import { Proyect, ShowFolderState } from './';
 
-type Proyect = {
-    name: string;
-    url: string;
-}
-
-type ShowFolderActionType = 
-  | {type: 'TOGGLE_SHOW_FOLDER', payload: {
-        title: string,
-        description : string,
-        proyects?: Proyect[]
-  }}
-
-export const showFolderReducer = (state:ShowFolderState, action:ShowFolderActionType): ShowFolderState => {
-    switch (action.type) {
-        case 'TOGGLE_SHOW_FOLDER':
-
-           return {
-                ...state,
-                isOpen: !state.isOpen,
-                infoFolder: {
-                    title: action.payload.title,
-                    description: action.payload.description
-                },
-                proyects: !action.payload.proyects ? [] : action.payload.proyects
-            }
-
-        default:
-            return state;
+type ShowFolderActionType =
+  | {
+    type: 'OPEN_FOLDER', payload: {
+      title: string,
+      description: string,
+      proyects: Proyect[]
     }
+  }
+  | { type: 'CLOSE_FOLDER' }
+
+export const showFolderReducer = (state: ShowFolderState, action: ShowFolderActionType): ShowFolderState => {
+  switch (action.type) {
+    case 'OPEN_FOLDER':
+      return {
+        ...state,
+        isOpen: true,
+        infoFolder: {
+          title: action.payload.title,
+          description: action.payload.description
+        },
+        proyects: action.payload.proyects
+      }
+
+    case 'CLOSE_FOLDER':
+      return {
+        ...state,
+        isOpen: false,
+      }
+
+    default:
+      return state;
+  }
 }

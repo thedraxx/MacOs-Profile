@@ -1,7 +1,6 @@
 
 import './globals.css'
-import Provider from './cv/providers/Provider';
-import "./favicon.ico";
+import Provider from '@/providers/Provider';
 export const metadata = {
   title: 'macOS-Inspired Portfolio',
   description: 'A sleek and modern portfolio built with Next.js and Chakra UI, inspired by the macOS aesthetic.',

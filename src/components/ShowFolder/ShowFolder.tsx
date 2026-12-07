@@ -1,21 +1,30 @@
-import { Box, Grid, GridItem, Stack, Text, useBreakpointValue, } from '@chakra-ui/react';
-import React, { useContext } from 'react'
+import { Box, Grid, GridItem, Text } from '@chakra-ui/react';
+import React, { useContext, useRef } from 'react'
 import Draggable from 'react-draggable';
-import Link from 'next/link';
 import Image from 'next/image';
 import { ShowFolderContext } from '../context/ShowFolder';
 import { ExternalLink } from "lucide-react";
+
+const TRAFFIC_LIGHTS = ["rgb(245, 6, 6)", "rgb(152, 127, 0)", "rgb(0, 103, 72)"];
+
+const trafficLightStyles = {
+    marginTop: "0.5rem",
+    marginX: "0.5rem",
+    borderRadius: "50%",
+    width: "1rem",
+    height: "1rem",
+};
+
 const ShowFolder = () => {
 
-    const { infoFolder, toggleShowFolder, proyects } = useContext(ShowFolderContext);
-    const columnSize = useBreakpointValue({
-        base: "repeat(2, 1fr)", sm: "repeat(2, 1fr)", md: "repeat(4, 1fr)"
-    });
-    const rowSize = useBreakpointValue({ base: "1fr", sm: "1fr", md: "1fr" });
+    const { infoFolder, closeFolder, proyects } = useContext(ShowFolderContext);
+    // nodeRef evita el uso de findDOMNode (deprecado) dentro de react-draggable.
+    const nodeRef = useRef<HTMLDivElement>(null);
 
     return (
-        <Draggable handle=".drag-handle">
+        <Draggable handle=".drag-handle" cancel=".no-drag" nodeRef={nodeRef}>
             <Box
+                ref={nodeRef}
                 bg="#2D3748"
                 color="white"
                 zIndex="100"
@@ -57,64 +66,27 @@ const ShowFolder = () => {
                     width={"100%"}
                     height={"auto"}
                 >
-                    <Stack
-                        direction="row"
-                        spacing={1}
-                        align="center"
-                        justify="center"
+                    <Box
+                        display="flex"
+                        alignItems="center"
+                        justifyContent="center"
                         marginTop={1}
                         marginLeft={1}
                     >
-                        <div
-                            onClick={() => { toggleShowFolder("", "") }}
-                            onTouchStart={() => { toggleShowFolder("", "") }}
-                            style={{
-                                color: "white",
-                                fontSize: "1.5rem",
-                                fontWeight: "bold",
-                                marginTop: "0.5rem",
-                                marginLeft: "0.5rem",
-                                marginRight: "0.5rem",
-                                backgroundColor: "rgb(245, 6, 6)",
-                                borderRadius: "50%",
-                                width: "1rem",
-                                height: "1rem",
-                                textDecoration: "none",
-                                cursor: "pointer"
-                            }}
+                        {/* Botón rojo: cierra la carpeta. Los otros dos son decorativos. */}
+                        <Box
+                            as="button"
+                            className="no-drag"
+                            onClick={closeFolder}
                             aria-label="Cerrar carpeta"
+                            cursor="pointer"
+                            {...trafficLightStyles}
+                            bg={TRAFFIC_LIGHTS[0]}
                         />
-                        <p
-                            className="chackraText card "
-                            style={{
-                                color: "white",
-                                fontSize: "1.5rem",
-                                fontWeight: "bold",
-                                marginTop: "0.5rem",
-                                marginLeft: "0.5rem",
-                                marginRight: "0.5rem",
-                                backgroundColor: "rgb(152, 127, 0)",
-                                borderRadius: "50%",
-                                width: "1rem",
-                                height: "1rem",
-                            }}
-                        />
-                        <p
-                            className="chackraText card "
-                            style={{
-                                color: "white",
-                                fontSize: "1.5rem",
-                                fontWeight: "bold",
-                                marginTop: "0.5rem",
-                                marginLeft: "0.5rem",
-                                marginRight: "0.5rem",
-                                backgroundColor: "rgb(0, 103, 72)",
-                                borderRadius: "50%",
-                                width: "1rem",
-                                height: "1rem",
-                            }}
-                        />
-                    </Stack>
+                        {TRAFFIC_LIGHTS.slice(1).map((color) => (
+                            <Box key={color} {...trafficLightStyles} bg={color} />
+                        ))}
+                    </Box>
 
                     <Box
                         display="flex"
@@ -124,7 +96,6 @@ const ShowFolder = () => {
                         marginTop={1}
                     >
                         <Text
-                            className="chackraText card "
                             style={{
                                 color: "white",
                                 fontWeight: "bold",
@@ -157,8 +128,9 @@ const ShowFolder = () => {
                     {proyects.length > 0 ? (
                         <Box p={2}>
                             <Grid
-                                templateColumns={columnSize}
-                                templateRows={rowSize}
+                                // Props responsivas resueltas por CSS (media queries): sin salto en la hidratación
+                                templateColumns={{ base: "repeat(2, 1fr)", md: "repeat(4, 1fr)" }}
+                                templateRows="1fr"
                                 gap={4}
                                 justifyContent="center"
                                 alignItems="center"
@@ -166,9 +138,9 @@ const ShowFolder = () => {
                                 h="100%"
                                 marginTop={5}
                             >
-                                {proyects.map((proyect, index) => (
+                                {proyects.map((proyect) => (
                                     <GridItem
-                                        key={index}
+                                        key={proyect.url}
                                         rowSpan={1}
                                         colSpan={1}
                                         borderRadius="10px"
@@ -192,7 +164,7 @@ const ShowFolder = () => {
                                                 alignItems="center"
                                             >
                                                 <Image
-                                                    src="/firefox.png"
+                                                    src="/firefox.webp"
                                                     alt="Project image"
                                                     width={70}
                                                     height={70}
