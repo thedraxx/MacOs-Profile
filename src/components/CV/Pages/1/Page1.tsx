@@ -1,7 +1,7 @@
 'use client'
 import React, { useContext } from 'react';
 import { Grid, Link, Text } from '@chakra-ui/react';
-import { SiPostgresql } from 'react-icons/si'
+import { SiAngular, SiPython } from 'react-icons/si'
 import { DiMsqlServer } from 'react-icons/di'
 import { TbBrandCSharp } from 'react-icons/tb'
 import { FaNodeJs, FaReact } from 'react-icons/fa'
@@ -11,9 +11,10 @@ import { Section, paragraphStyles } from '../../Section';
 const TECHNOLOGIES = [
     { Icon: FaReact, title: 'React.js / React Native', href: 'https://es.react.dev/' },
     { Icon: DiMsqlServer, title: 'SQL Server', href: 'https://learn.microsoft.com/en-us/ssms/download-sql-server-management-studio-ssms', size: 44 },
-    { Icon: SiPostgresql, title: 'PostgreSQL', href: 'https://www.postgresql.org/' },
     { Icon: TbBrandCSharp, title: 'Microsoft .NET', href: 'https://dotnet.microsoft.com/es-es/' },
     { Icon: FaNodeJs, title: 'Node.js', href: 'https://nodejs.org/en' },
+    { Icon: SiPython, title: 'Python', href: 'https://www.python.org/' },
+    { Icon: SiAngular, title: 'Angular', href: 'https://angular.dev/' },
 ];
 
 export const Page1 = () => {
