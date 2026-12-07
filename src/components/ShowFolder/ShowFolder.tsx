@@ -1,5 +1,5 @@
 import { Box, Grid, GridItem, Stack, Text, useBreakpointValue, } from '@chakra-ui/react';
-import React, { useContext } from 'react'
+import React, { useContext, useRef } from 'react'
 import Draggable from 'react-draggable';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -7,15 +7,18 @@ import { ShowFolderContext } from '../context/ShowFolder';
 import { ExternalLink } from "lucide-react";
 const ShowFolder = () => {
 
-    const { infoFolder, toggleShowFolder, proyects } = useContext(ShowFolderContext);
+    const { infoFolder, closeFolder, proyects } = useContext(ShowFolderContext);
+    // nodeRef evita el uso de findDOMNode (deprecado) dentro de react-draggable.
+    const nodeRef = useRef<HTMLDivElement>(null);
     const columnSize = useBreakpointValue({
         base: "repeat(2, 1fr)", sm: "repeat(2, 1fr)", md: "repeat(4, 1fr)"
     });
     const rowSize = useBreakpointValue({ base: "1fr", sm: "1fr", md: "1fr" });
 
     return (
-        <Draggable handle=".drag-handle">
+        <Draggable handle=".drag-handle" cancel=".no-drag" nodeRef={nodeRef}>
             <Box
+                ref={nodeRef}
                 bg="#2D3748"
                 color="white"
                 zIndex="100"
@@ -66,8 +69,9 @@ const ShowFolder = () => {
                         marginLeft={1}
                     >
                         <div
-                            onClick={() => { toggleShowFolder("", "") }}
-                            onTouchStart={() => { toggleShowFolder("", "") }}
+                            className="no-drag"
+                            role="button"
+                            onClick={closeFolder}
                             style={{
                                 color: "white",
                                 fontSize: "1.5rem",
@@ -166,9 +170,9 @@ const ShowFolder = () => {
                                 h="100%"
                                 marginTop={5}
                             >
-                                {proyects.map((proyect, index) => (
+                                {proyects.map((proyect) => (
                                     <GridItem
-                                        key={index}
+                                        key={proyect.url}
                                         rowSpan={1}
                                         colSpan={1}
                                         borderRadius="10px"

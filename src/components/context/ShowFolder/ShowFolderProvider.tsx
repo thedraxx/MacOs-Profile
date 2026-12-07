@@ -1,17 +1,13 @@
 import { useReducer } from 'react';
-import { ShowFolderContext, showFolderReducer } from './';
+import { Proyect, ShowFolderContext, showFolderReducer } from './';
 
-type Proyect = {
-    name: string;
-    url: string;
-}
 export interface ShowFolderState {
     isOpen: boolean;
     infoFolder: {
         title: string;
         description: string;
     }
-    proyects: any[];
+    proyects: Proyect[];
 }
 
 const ShowFolder_INITIAL_STATE: ShowFolderState = {
@@ -31,22 +27,22 @@ export const ShowFolderProvider = ({ children }: Props) => {
 
     const [state, dispatch] = useReducer(showFolderReducer, ShowFolder_INITIAL_STATE)
 
-    const toggleShowFolder = (title: string = "", description: string = "", proyects?: Proyect[]) => {
-
+    const openFolder = (title: string, description: string, proyects: Proyect[] = []) => {
         dispatch({
-            type: 'TOGGLE_SHOW_FOLDER',
-            payload: {
-                title,
-                description,
-                proyects: !proyects ? [] : proyects
-            }
+            type: 'OPEN_FOLDER',
+            payload: { title, description, proyects }
         })
+    }
+
+    const closeFolder = () => {
+        dispatch({ type: 'CLOSE_FOLDER' })
     }
 
     return (
         <ShowFolderContext.Provider value={{
             ...state,
-            toggleShowFolder,
+            openFolder,
+            closeFolder,
         }}>
             {children}
         </ShowFolderContext.Provider>

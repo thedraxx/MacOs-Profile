@@ -1,6 +1,6 @@
 import { createContext } from 'react';
 
-type Proyect = {
+export type Proyect = {
     name: string;
     url: string;
 }
@@ -12,7 +12,8 @@ export interface ShowFolderContextProps {
         description: string;
     };
     proyects: Proyect[];
-    toggleShowFolder: (title: string, description: string, proyects?: Proyect[]) => void;
+    openFolder: (title: string, description: string, proyects?: Proyect[]) => void;
+    closeFolder: () => void;
 }
 
 export const ShowFolderContext = createContext({} as ShowFolderContextProps);

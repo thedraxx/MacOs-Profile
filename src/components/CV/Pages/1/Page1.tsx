@@ -1,13 +1,8 @@
 'use client'
 import React, { useContext } from 'react';
 import { Box, Link, Text } from '@chakra-ui/react';
-import { SiFirebase, SiMicrosoftsqlserver, SiTypescript } from 'react-icons/si'
+import { SiCsharp, SiMicrosoftsqlserver, SiPostgresql } from 'react-icons/si'
 import { FaNodeJs, FaReact } from 'react-icons/fa'
-import { SiPostgresql } from 'react-icons/si'
-import { FaPython } from 'react-icons/fa';
-import { SiCsharp } from 'react-icons/si';
-import { SiMysql } from 'react-icons/si';
-import { SiNextcloud } from 'react-icons/si';
 import { ChangeColorContext } from '@/components/context/ChangeColor';
 
 export const Page1 = () => {
@@ -99,7 +94,7 @@ export const Page1 = () => {
                         href="https://www.postgresql.org/"
                     >
 
-                        <FaPython
+                        <SiPostgresql
                             title='PostgreSQL'
                             style={{
                                 marginLeft: "10px",

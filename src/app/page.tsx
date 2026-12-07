@@ -12,7 +12,7 @@ import KonamiCodePage from '@/components/KonamiCode/KonamiCodePage';
 
 export default function Home() {
 
-  const { toggleShowFolder, isOpen } = useContext(ShowFolderContext);
+  const { openFolder, isOpen } = useContext(ShowFolderContext);
   const konamiCode = useKonamiCode();
 
   return (
@@ -165,7 +165,7 @@ export default function Home() {
                   borderRadius: "10px"
                 }}
                 onClick={() => {
-                  toggleShowFolder("TextEdit", "This is a WIP to share all the links I need, this was made in NextJS, ChakraUI and Typescript.");
+                  openFolder("TextEdit", "This is a WIP to share all the links I need, this was made in NextJS, ChakraUI and Typescript.");
                 }}
               >
                 <Image
@@ -206,7 +206,7 @@ export default function Home() {
                   borderRadius: "10px"
                 }}
                 onClick={() => {
-                  toggleShowFolder("Proyects", "All of my projects are here", Proyects);
+                  openFolder("Proyects", "All of my projects are here", Proyects);
                 }}
               >
                 <Image
