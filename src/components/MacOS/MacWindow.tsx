@@ -73,6 +73,11 @@ export const MacWindow = ({
     const toggleMaximized = () => setMaximized((value) => !value);
 
     return (
+        // Capa que ocupa toda el área de ventanas y centra la ventana con flex.
+        // No usamos margin auto: react-draggable resta los márgenes al calcular bounds="parent"
+        // y con márgenes automáticos los límites quedaban en 0 (la ventana no se podía mover).
+        // pointer-events: none deja clickeables los íconos del escritorio que quedan detrás.
+        <Flex position="absolute" inset={0} align="center" justify="center" pointerEvents="none" zIndex={10}>
         <Draggable
             nodeRef={nodeRef as React.RefObject<HTMLElement>}
             handle=".window-titlebar"
@@ -82,16 +87,14 @@ export const MacWindow = ({
             onStop={(_, data) => setPosition({ x: data.x, y: data.y })}
             disabled={maximized}
         >
-            {/* inset + margin auto centra la ventana sin usar transform (lo usa Draggable) */}
             <Box
                 ref={nodeRef}
-                position="absolute"
-                inset={0}
-                margin="auto"
+                position="relative"
+                flexShrink={0}
+                pointerEvents="auto"
                 width={maximized ? FULL : width}
                 height={maximized ? FULL : height}
                 transition="width .3s ease, height .3s ease"
-                zIndex={10}
             >
                 <motion.div
                     initial={{ opacity: 0, scale: 0.94, y: 12 }}
@@ -122,6 +125,8 @@ export const MacWindow = ({
                             borderBottom="1px solid rgba(0, 0, 0, 0.08)"
                             onDoubleClick={toggleMaximized}
                             userSelect="none"
+                            // Evita que el navegador use el gesto táctil para hacer scroll en vez de arrastrar
+                            sx={{ touchAction: 'none' }}
                         >
                             <TrafficLights onClose={onClose} onMinimize={onClose} onMaximize={toggleMaximized} />
                             <Text
@@ -146,5 +151,6 @@ export const MacWindow = ({
                 </motion.div>
             </Box>
         </Draggable>
+        </Flex>
     );
 };
