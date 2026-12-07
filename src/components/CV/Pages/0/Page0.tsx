@@ -1,7 +1,7 @@
 'use client'
-import React, { useContext, useState } from 'react';
+import React, { useContext } from 'react';
 import { Box, Text } from '@chakra-ui/react';
-import { Image } from '@chakra-ui/react'
+import Image from 'next/image';
 import { ChangeColorContext } from '@/components/context/ChangeColor';
 
 export const Page0 = () => {
@@ -70,9 +70,7 @@ export const Page0 = () => {
                     I proudly hold both an Electromechanical Technician degree from Escuela Industrial Nrta Sra de la Guardia and a Software Developer Degree from Escuela Superior de Comercio Justo Jose de Urquiza.
                 </Text>
             </Box>
-            <Image
-                src="/autor.jpg"
-                alt="Picture of the author"
+            <Box
                 width={{
                     base: "50%",
                     sm: "30%",
@@ -84,14 +82,22 @@ export const Page0 = () => {
                 borderRadius="25%"
                 borderColor={colorActive}
                 borderStyle="solid"
-                style={{
-                    margin: "auto",
-                    marginTop: "20px",
-                    marginLeft: "20px",
-                    marginRight: "20px",
-                    position: "relative",
-                }}
-            />
+                overflow="hidden"
+                margin="auto"
+                marginTop="20px"
+                marginLeft="20px"
+                marginRight="20px"
+                position="relative"
+            >
+                <Image
+                    src="/autor.webp"
+                    alt="Picture of the author"
+                    width={600}
+                    height={800}
+                    sizes="(max-width: 768px) 50vw, 30vw"
+                    style={{ width: "100%", height: "auto", display: "block" }}
+                />
+            </Box>
 
         </Box>
     )

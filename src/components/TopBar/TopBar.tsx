@@ -51,7 +51,7 @@ const TopBar: React.FC = () => {
         >
 
           <Image
-            src="/macicon.png"
+            src="/macicon.webp"
             alt="Picture of the author"
             width={20}
             height={20}
@@ -74,7 +74,7 @@ const TopBar: React.FC = () => {
 
         >
           <Image
-            src="/fullscreen.png"
+            src="/fullscreen.webp"
             alt="Picture of the author"
             width={17}
             height={17}

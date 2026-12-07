@@ -30,9 +30,18 @@ export default function Home() {
       <Box
         bg="gray.200"
         h="100vh"
-        backgroundImage="/sonoma.jpg"
-        backgroundSize="cover"
+        position="relative"
+        sx={{ isolation: 'isolate' }}
       >
+        {/* Fondo optimizado por Next: priority lo precarga al ser el elemento más grande (LCP) */}
+        <Image
+          src="/sonoma.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          style={{ objectFit: 'cover', zIndex: -1 }}
+        />
         <TopBar />
         <Box
           w="100%"
@@ -87,7 +96,7 @@ export default function Home() {
                   }}
                 >
                   <Image
-                    src="/firefox.png"
+                    src="/firefox.webp"
                     alt="Picture of the author"
                     width={55}
                     height={55}
@@ -128,7 +137,7 @@ export default function Home() {
                 }}
               >
                 <Image
-                  src="/github-logo.png"
+                  src="/github-logo.webp"
                   alt="Picture of the author"
                   width={55}
                   height={55}
@@ -169,7 +178,7 @@ export default function Home() {
                 }}
               >
                 <Image
-                  src="/icontxt.png"
+                  src="/icontxt.webp"
                   alt="Picture of the author"
                   width={55}
                   height={55}
@@ -210,10 +219,11 @@ export default function Home() {
                 }}
               >
                 <Image
-                  src="/mac-folder.png"
+                  src="/mac-folder.webp"
                   alt="Picture of the author"
                   width={55}
                   height={55}
+                  style={{ objectFit: 'contain' }}
                 />
 
                 <Text

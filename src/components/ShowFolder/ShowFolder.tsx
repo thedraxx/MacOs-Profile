@@ -196,7 +196,7 @@ const ShowFolder = () => {
                                                 alignItems="center"
                                             >
                                                 <Image
-                                                    src="/firefox.png"
+                                                    src="/firefox.webp"
                                                     alt="Project image"
                                                     width={70}
                                                     height={70}
