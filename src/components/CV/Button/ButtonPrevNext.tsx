@@ -5,10 +5,11 @@ import { ChangeColorContext } from '@/components/context/ChangeColor';
 
 interface ButtonPrevNextProps {
     Page: number
+    lastPage: number
     handlePage: (page: number) => void
 }
 
-export const ButtonPrevNext = ({ Page, handlePage }: ButtonPrevNextProps) => {
+export const ButtonPrevNext = ({ Page, lastPage, handlePage }: ButtonPrevNextProps) => {
     const { colorActive } = useContext(ChangeColorContext)
     return (
         <ButtonGroup
@@ -51,7 +52,7 @@ export const ButtonPrevNext = ({ Page, handlePage }: ButtonPrevNextProps) => {
                 }}
                 color={"white"}
                 padding={"25px"}
-                isActive={Page === 4}
+                isActive={Page === lastPage}
             >
                 {`>`}
             </Button>

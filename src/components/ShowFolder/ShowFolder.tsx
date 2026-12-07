@@ -1,10 +1,20 @@
-import { Box, Grid, GridItem, Stack, Text } from '@chakra-ui/react';
+import { Box, Grid, GridItem, Text } from '@chakra-ui/react';
 import React, { useContext, useRef } from 'react'
 import Draggable from 'react-draggable';
-import Link from 'next/link';
 import Image from 'next/image';
 import { ShowFolderContext } from '../context/ShowFolder';
 import { ExternalLink } from "lucide-react";
+
+const TRAFFIC_LIGHTS = ["rgb(245, 6, 6)", "rgb(152, 127, 0)", "rgb(0, 103, 72)"];
+
+const trafficLightStyles = {
+    marginTop: "0.5rem",
+    marginX: "0.5rem",
+    borderRadius: "50%",
+    width: "1rem",
+    height: "1rem",
+};
+
 const ShowFolder = () => {
 
     const { infoFolder, closeFolder, proyects } = useContext(ShowFolderContext);
@@ -56,65 +66,27 @@ const ShowFolder = () => {
                     width={"100%"}
                     height={"auto"}
                 >
-                    <Stack
-                        direction="row"
-                        spacing={1}
-                        align="center"
-                        justify="center"
+                    <Box
+                        display="flex"
+                        alignItems="center"
+                        justifyContent="center"
                         marginTop={1}
                         marginLeft={1}
                     >
-                        <div
+                        {/* Botón rojo: cierra la carpeta. Los otros dos son decorativos. */}
+                        <Box
+                            as="button"
                             className="no-drag"
-                            role="button"
                             onClick={closeFolder}
-                            style={{
-                                color: "white",
-                                fontSize: "1.5rem",
-                                fontWeight: "bold",
-                                marginTop: "0.5rem",
-                                marginLeft: "0.5rem",
-                                marginRight: "0.5rem",
-                                backgroundColor: "rgb(245, 6, 6)",
-                                borderRadius: "50%",
-                                width: "1rem",
-                                height: "1rem",
-                                textDecoration: "none",
-                                cursor: "pointer"
-                            }}
                             aria-label="Cerrar carpeta"
+                            cursor="pointer"
+                            {...trafficLightStyles}
+                            bg={TRAFFIC_LIGHTS[0]}
                         />
-                        <p
-                            className="chackraText card "
-                            style={{
-                                color: "white",
-                                fontSize: "1.5rem",
-                                fontWeight: "bold",
-                                marginTop: "0.5rem",
-                                marginLeft: "0.5rem",
-                                marginRight: "0.5rem",
-                                backgroundColor: "rgb(152, 127, 0)",
-                                borderRadius: "50%",
-                                width: "1rem",
-                                height: "1rem",
-                            }}
-                        />
-                        <p
-                            className="chackraText card "
-                            style={{
-                                color: "white",
-                                fontSize: "1.5rem",
-                                fontWeight: "bold",
-                                marginTop: "0.5rem",
-                                marginLeft: "0.5rem",
-                                marginRight: "0.5rem",
-                                backgroundColor: "rgb(0, 103, 72)",
-                                borderRadius: "50%",
-                                width: "1rem",
-                                height: "1rem",
-                            }}
-                        />
-                    </Stack>
+                        {TRAFFIC_LIGHTS.slice(1).map((color) => (
+                            <Box key={color} {...trafficLightStyles} bg={color} />
+                        ))}
+                    </Box>
 
                     <Box
                         display="flex"

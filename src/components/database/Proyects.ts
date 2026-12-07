@@ -1,4 +1,9 @@
-export const Proyects = [
+export type Proyect = {
+  name: string;
+  url: string;
+}
+
+export const Proyects: Proyect[] = [
   {
     name: "MercadoLibre UI",
     url: "https://github.com/thedraxx/e-commerce-MercadoLibre"

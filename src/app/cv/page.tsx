@@ -6,18 +6,17 @@ import { FinalPage, Page0, Page3, Page2, Page1 } from '@/components/CV/Pages';
 import { GoBack } from '@/components/CV/GoBack';
 import { ButtonPrevNext } from '@/components/CV/Button';
 
-export default function CurriculumVitae() {
-    const [Page, setPage] = useState(0)
+const PAGES = [Page0, Page1, Page2, Page3, FinalPage];
+const LAST_PAGE = PAGES.length - 1;
 
-    const handlePage = (page: number) => {
-        if (page < 0) {
-            return
-        }
-        if (page > 4) {
-            return
-        }
-        setPage(page)
+export default function CurriculumVitae() {
+    const [page, setPage] = useState(0)
+
+    const handlePage = (newPage: number) => {
+        setPage(Math.min(Math.max(newPage, 0), LAST_PAGE))
     }
+
+    const CurrentPage = PAGES[page];
 
     return (
         <Stack direction={"column"}>
@@ -27,27 +26,12 @@ export default function CurriculumVitae() {
                 display={"flex"}
                 justifyContent={"center"}
                 alignItems={"center"}
-
             >
                 <ChangeColor />
                 <GoBack />
-                {
-                    Page === 0 ?
-                        <Page0 />
-                        :
-                        Page === 1 ?
-                            <Page1 />
-                            :
-                            Page === 2 ?
-                                <Page2 />
-                                :
-                                Page === 3 ?
-                                    <Page3 />
-                                    :
-                                    <FinalPage />
-                }
+                <CurrentPage />
             </Box>
-            <ButtonPrevNext Page={Page} handlePage={handlePage} />
-        </Stack >
+            <ButtonPrevNext Page={page} lastPage={LAST_PAGE} handlePage={handlePage} />
+        </Stack>
     )
 }

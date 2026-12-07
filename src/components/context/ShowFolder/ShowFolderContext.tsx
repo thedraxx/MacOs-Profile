@@ -1,9 +1,8 @@
 import { createContext } from 'react';
 
-export type Proyect = {
-    name: string;
-    url: string;
-}
+import { Proyect } from '@/components/database/Proyects';
+
+export type { Proyect };
 
 export interface ShowFolderContextProps {
     isOpen: boolean;
