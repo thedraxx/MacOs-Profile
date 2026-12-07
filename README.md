@@ -49,6 +49,7 @@
 
 ### "About Me" app (`/cv`)
 - The CV lives inside its own window with a **sidebar** (Profile, Skills, Journey, Now, Contact) that turns into **tabs on mobile**.
+- **Skills** shown as a grid of cards (React / React Native, Next.js, TypeScript, Angular, Node.js, Python, .NET and SQL Server), each linking to the technology's official site.
 - Animated transitions between sections.
 - **Accent color picker** that re-themes the CV in real time.
 - Has its own URL, so you can share a direct link to the CV.
@@ -170,6 +171,7 @@ Most of the content can be changed without touching the UI components:
 | Projects shown in the Projects window | `src/components/database/Proyects.ts` |
 | TextEdit note, GitHub / LinkedIn / source links | `src/components/database/Folders.ts` |
 | CV sections and texts | `src/components/CV/Pages/` |
+| Skills cards (icon, name, link) | `TECHNOLOGIES` in `src/components/CV/Pages/1/Page1.tsx` |
 | Order and names of the CV tabs | `SECTIONS` in `src/app/cv/page.tsx` |
 | Accent colors | `COLORS` in `src/components/changeColor/ChangeColor.tsx` |
 | Dock apps | `items` in `src/components/MacOS/Dock.tsx` |
