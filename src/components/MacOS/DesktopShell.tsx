@@ -26,7 +26,7 @@ export const DesktopShell = ({ children }: { children?: React.ReactNode }) => {
         >
             {/* Fondo optimizado por Next: priority lo precarga al ser el elemento más grande (LCP) */}
             <Image
-                src="/sonoma.webp"
+                src="/wallpaper.webp"
                 alt=""
                 fill
                 priority

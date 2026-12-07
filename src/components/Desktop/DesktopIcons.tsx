@@ -20,7 +20,7 @@ export const DesktopIcons = () => {
       w="fit-content"
     >
       <DesktopIcon label="About" icon="/firefox.webp" href="/cv" />
-      <DesktopIcon label="Github" icon="/github-logo.webp" externalUrl={GITHUB_URL} />
+      <DesktopIcon label="Github" icon="/github-logo-light.webp" externalUrl={GITHUB_URL} />
       <DesktopIcon
         label="Warning"
         icon="/icontxt.webp"
