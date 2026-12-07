@@ -108,7 +108,7 @@ export const Dock = () => {
             active: isOpen && infoFolder.title === NOTES_FOLDER.title,
             onClick: () => openFolder(NOTES_FOLDER.title, NOTES_FOLDER.description),
         },
-        { label: 'GitHub', icon: '/github-logo.webp', externalUrl: GITHUB_URL, active: false },
+        { label: 'GitHub', icon: '/github-logo-light.webp', externalUrl: GITHUB_URL, active: false },
     ];
 
     return (

@@ -29,7 +29,8 @@ export default function CurriculumVitae() {
             <MacWindow
                 title="About Me — Francisco Cerrano"
                 onClose={() => router.push('/')}
-                width={{ base: 'calc(100% - 16px)', md: 'min(960px, calc(100% - 48px))' }}
+                // lg: deja libre la columna de íconos del escritorio (~120px a cada lado)
+                width={{ base: 'calc(100% - 16px)', md: 'min(960px, calc(100% - 48px))', lg: 'min(960px, calc(100% - 260px))' }}
                 height={{ base: 'calc(100% - 16px)', md: 'min(640px, calc(100% - 32px))' }}
             >
                 <Flex h="100%" direction={{ base: 'column', md: 'row' }}>

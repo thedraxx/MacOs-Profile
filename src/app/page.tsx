@@ -1,12 +1,12 @@
-import Desktop from '@/components/Desktop/Desktop';
+import { DesktopShell } from '@/components/MacOS/DesktopShell';
 import KonamiOverlay from '@/components/KonamiCode/KonamiOverlay';
 
-// Server Component: solo compone las partes interactivas, que son Client Components.
+// Server Component: el escritorio sin ventanas abiertas (los íconos viven en DesktopShell).
 export default function Home() {
   return (
     <>
       <KonamiOverlay />
-      <Desktop />
+      <DesktopShell />
     </>
   )
 }
