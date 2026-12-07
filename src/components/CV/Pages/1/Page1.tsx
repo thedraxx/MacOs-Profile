@@ -1,7 +1,7 @@
 'use client'
 import React, { useContext } from 'react';
-import { Grid, Link, Text } from '@chakra-ui/react';
-import { SiAngular, SiPython } from 'react-icons/si'
+import { Flex, Grid, Link, Text } from '@chakra-ui/react';
+import { SiAngular, SiNextdotjs, SiPython, SiTypescript } from 'react-icons/si'
 import { DiMsqlServer } from 'react-icons/di'
 import { TbBrandCSharp } from 'react-icons/tb'
 import { FaNodeJs, FaReact } from 'react-icons/fa'
@@ -10,11 +10,13 @@ import { Section, paragraphStyles } from '../../Section';
 
 const TECHNOLOGIES = [
     { Icon: FaReact, title: 'React.js / React Native', href: 'https://es.react.dev/' },
-    { Icon: DiMsqlServer, title: 'SQL Server', href: 'https://learn.microsoft.com/en-us/ssms/download-sql-server-management-studio-ssms', size: 44 },
-    { Icon: TbBrandCSharp, title: 'Microsoft .NET', href: 'https://dotnet.microsoft.com/es-es/' },
+    { Icon: SiNextdotjs, title: 'Next.js', href: 'https://nextjs.org/' },
+    { Icon: SiTypescript, title: 'TypeScript', href: 'https://www.typescriptlang.org/', size: 30 },
+    { Icon: SiAngular, title: 'Angular', href: 'https://angular.dev/' },
     { Icon: FaNodeJs, title: 'Node.js', href: 'https://nodejs.org/en' },
     { Icon: SiPython, title: 'Python', href: 'https://www.python.org/' },
-    { Icon: SiAngular, title: 'Angular', href: 'https://angular.dev/' },
+    { Icon: TbBrandCSharp, title: 'Microsoft .NET', href: 'https://dotnet.microsoft.com/es-es/' },
+    { Icon: DiMsqlServer, title: 'SQL Server', href: 'https://learn.microsoft.com/en-us/ssms/download-sql-server-management-studio-ssms', size: 44 },
 ];
 
 export const Page1 = () => {
@@ -24,7 +26,7 @@ export const Page1 = () => {
             <Text {...paragraphStyles}>
                 I am currently working as a backend developer, though I also have hands-on experience with frontend technologies.
             </Text>
-            <Grid templateColumns={{ base: 'repeat(2, 1fr)', sm: 'repeat(3, 1fr)' }} gap={3} mt={6}>
+            <Grid templateColumns={{ base: 'repeat(2, 1fr)', md: 'repeat(4, 1fr)' }} gap={3} mt={6}>
                 {TECHNOLOGIES.map(({ Icon, title, href, size }) => (
                     <Link
                         key={title}
@@ -42,7 +44,7 @@ export const Page1 = () => {
                         transition="transform .15s, box-shadow .15s"
                         _hover={{ transform: 'translateY(-2px)', boxShadow: '0 8px 20px rgba(0, 0, 0, 0.08)', textDecoration: 'none' }}
                     >
-                        <Icon title={title} size={size ?? 34} color={colorActive} />
+                        <Flex h="44px" align="center"><Icon title={title} size={size ?? 34} color={colorActive} /></Flex>
                         <Text fontSize="12px" fontWeight="600" color="gray.700" textAlign="center">
                             {title}
                         </Text>
