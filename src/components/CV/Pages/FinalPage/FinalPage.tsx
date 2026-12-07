@@ -1,113 +1,51 @@
 'use client'
 import React, { useContext } from 'react';
-import { Box, Text, Link } from '@chakra-ui/react';
-import { AiFillLinkedin, AiFillTwitterCircle, AiFillGithub, AiOutlineMail, } from 'react-icons/ai';
+import { Flex, Link, Text } from '@chakra-ui/react';
+import { AiFillLinkedin, AiFillGithub, AiOutlineMail } from 'react-icons/ai';
 import { ChangeColorContext } from '@/components/context/ChangeColor';
-import { FaMastodon } from 'react-icons/fa';
+import { GITHUB_URL, LINKEDIN_URL } from '@/components/database/Folders';
+import { Section, paragraphStyles } from '../../Section';
+
+const CONTACTS = [
+    { Icon: AiFillLinkedin, label: 'Linkedin', href: LINKEDIN_URL, external: true },
+    { Icon: AiFillGithub, label: 'Github', href: GITHUB_URL, external: true },
+    { Icon: AiOutlineMail, label: 'Email', href: 'mailto:frankdevarg@gmail.com?subject=Subject&body=Body%20goes%20here', external: false },
+];
 
 export const FinalPage = () => {
     const { colorActive } = useContext(ChangeColorContext)
     return (
-        <Box
-            marginTop={200}
-            marginBottom={200}
-            justifyContent="center"
-            alignItems="center"
-            display="flex"
-            flexDirection="row"
-            backgroundColor={colorActive}
-            paddingTop={200}
-            paddingBottom={200}
-            width="100%"
-        >
-            <Box
-                w={{
-                    base: "100%",
-                    sm: "100%",
-                    md: "50%",
-                    lg: "50%",
-                    xl: "50%",
-                }}
-                justifyContent="center"
-                alignItems="center"
-                display="flex"
-                flexDirection="column"
-            >
-                <Text
-                    fontSize="xl"
-                    textAlign="center"
-                    color="black"
-                    justifyContent="center"
-                    alignItems="center"
-                    marginLeft="20px"
-                    marginRight="20px"
-                    textColor="white"
-                    marginBottom={5}
-                >
-                    Now you know a lot about me, let me know something about you at  </Text>
-                <Box justifyContent="center" alignItems="center" display="flex" flexDirection="row">
+        <Section title="Contact">
+            <Text {...paragraphStyles}>
+                Now you know a lot about me, let me know something about you at
+            </Text>
+            <Flex gap={3} mt={5} wrap="wrap">
+                {CONTACTS.map(({ Icon, label, href, external }) => (
                     <Link
-                        href="https://www.linkedin.com/in/iscodev/"
+                        key={label}
+                        href={href}
+                        isExternal={external}
+                        display="flex"
+                        alignItems="center"
+                        gap={2}
+                        px={4}
+                        py={3}
+                        bg={colorActive}
+                        color="white"
+                        borderRadius="10px"
+                        fontWeight="600"
+                        fontSize="14px"
+                        transition="transform .15s, filter .15s"
+                        _hover={{ transform: 'translateY(-2px)', filter: 'brightness(1.08)', textDecoration: 'none' }}
                     >
-                        <AiFillLinkedin
-                            title='Linkedin'
-                            style={{
-                                marginLeft: "10px",
-                                marginRight: "10px",
-                                marginTop: "10px",
-                                color: "white",
-                                fontSize: "50px",
-                                cursor: "pointer"
-                            }}
-                        />
+                        <Icon size={22} />
+                        {label}
                     </Link>
-
-                    <Link
-                        href="https://github.com/thedraxx"
-                    >
-
-                        <AiFillGithub
-                            title='Github'
-                            style={{
-                                marginLeft: "10px",
-                                marginRight: "10px",
-                                marginTop: "10px",
-                                color: "white",
-                                fontSize: "50px",
-                                cursor: "pointer"
-                            }}
-                        />
-                    </Link>
-
-
-
-                    <Link
-                        href={"mailto:frankdevarg@gmail.com?subject=Subject&body=Body%20goes%20here"}
-                    >
-                        <AiOutlineMail
-                            title='email'
-                            style={{
-                                marginLeft: "10px",
-                                marginRight: "10px",
-                                marginTop: "10px",
-                                color: "white",
-                                fontSize: "50px",
-                                cursor: "pointer"
-                            }}
-                        />
-                    </Link>
-                </Box>
-                <Text
-                    fontSize="xl"
-                    textAlign="center"
-                    color="white"
-                    justifyContent="center"
-                    alignItems="center"
-                    marginTop={5}
-                >
-                    See you soon! 👋
-                </Text>
-            </Box>
-        </Box>
+                ))}
+            </Flex>
+            <Text {...paragraphStyles} mt={6}>
+                See you soon! 👋
+            </Text>
+        </Section>
     )
 }

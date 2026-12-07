@@ -1,84 +1,53 @@
 'use client'
 import React, { useContext } from 'react';
-import { Box, Link, Text } from '@chakra-ui/react';
-import { SiCsharp, SiMicrosoftsqlserver, SiPostgresql } from 'react-icons/si'
+import { Grid, Link, Text } from '@chakra-ui/react';
+import { SiPostgresql } from 'react-icons/si'
+import { DiMsqlServer } from 'react-icons/di'
+import { TbBrandCSharp } from 'react-icons/tb'
 import { FaNodeJs, FaReact } from 'react-icons/fa'
 import { ChangeColorContext } from '@/components/context/ChangeColor';
+import { Section, paragraphStyles } from '../../Section';
 
 const TECHNOLOGIES = [
     { Icon: FaReact, title: 'React.js / React Native', href: 'https://es.react.dev/' },
-    { Icon: SiMicrosoftsqlserver, title: 'SQL Server', href: 'https://learn.microsoft.com/en-us/ssms/download-sql-server-management-studio-ssms', size: '70px' },
+    { Icon: DiMsqlServer, title: 'SQL Server', href: 'https://learn.microsoft.com/en-us/ssms/download-sql-server-management-studio-ssms', size: 44 },
     { Icon: SiPostgresql, title: 'PostgreSQL', href: 'https://www.postgresql.org/' },
-    { Icon: SiCsharp, title: 'Microsoft .NET', href: 'https://dotnet.microsoft.com/es-es/' },
+    { Icon: TbBrandCSharp, title: 'Microsoft .NET', href: 'https://dotnet.microsoft.com/es-es/' },
     { Icon: FaNodeJs, title: 'Node.js', href: 'https://nodejs.org/en' },
 ];
-
-const iconStyle: React.CSSProperties = {
-    marginLeft: "10px",
-    marginRight: "10px",
-    marginTop: "10px",
-    color: "white",
-    cursor: "pointer",
-};
 
 export const Page1 = () => {
     const { colorActive } = useContext(ChangeColorContext)
     return (
-        <Box
-            marginTop={200}
-            marginBottom={200}
-            justifyContent="center"
-            alignItems="center"
-            display="flex"
-            flexDirection="column"
-            backgroundColor={colorActive}
-            paddingTop={200}
-            paddingBottom={200}
-            width="100%"
-        >
-            <Text
-                fontSize="xl"
-                textAlign="center"
-                color="black"
-                justifyContent="center"
-                alignItems="center"
-                marginLeft="20px"
-                marginRight="20px"
-                textColor="white"
-                marginBottom={5}
-            >
+        <Section title="Skills">
+            <Text {...paragraphStyles}>
                 I am currently working as a backend developer, though I also have hands-on experience with frontend technologies.
             </Text>
-            <Box
-                w={{
-                    base: "100%",
-                    sm: "100%",
-                    md: "50%",
-                    lg: "50%",
-                    xl: "50%",
-                }}
-                justifyContent="center"
-                alignItems="center"
-                display="flex"
-                flexDirection="column"
-            >
-
-                <Box
-                    justifyContent="center"
-                    alignItems="center"
-                    display="flex"
-                    flexDirection="row"
-                >
-                    {TECHNOLOGIES.map(({ Icon, title, href, size }) => (
-                        <Link key={title} href={href}>
-                            <Icon
-                                title={title}
-                                style={{ ...iconStyle, fontSize: size ?? "50px" }}
-                            />
-                        </Link>
-                    ))}
-                </Box>
-            </Box>
-        </Box>
+            <Grid templateColumns={{ base: 'repeat(2, 1fr)', sm: 'repeat(3, 1fr)' }} gap={3} mt={6}>
+                {TECHNOLOGIES.map(({ Icon, title, href, size }) => (
+                    <Link
+                        key={title}
+                        href={href}
+                        isExternal
+                        display="flex"
+                        flexDirection="column"
+                        alignItems="center"
+                        gap={2}
+                        p={4}
+                        bg="white"
+                        borderRadius="12px"
+                        border="1px solid rgba(0, 0, 0, 0.06)"
+                        boxShadow="0 1px 2px rgba(0, 0, 0, 0.04)"
+                        transition="transform .15s, box-shadow .15s"
+                        _hover={{ transform: 'translateY(-2px)', boxShadow: '0 8px 20px rgba(0, 0, 0, 0.08)', textDecoration: 'none' }}
+                    >
+                        <Icon title={title} size={size ?? 34} color={colorActive} />
+                        <Text fontSize="12px" fontWeight="600" color="gray.700" textAlign="center">
+                            {title}
+                        </Text>
+                    </Link>
+                ))}
+            </Grid>
+        </Section>
     )
 }
