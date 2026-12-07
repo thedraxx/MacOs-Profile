@@ -1,4 +1,4 @@
-import { Box, Grid, GridItem, Stack, Text, useBreakpointValue, } from '@chakra-ui/react';
+import { Box, Grid, GridItem, Stack, Text } from '@chakra-ui/react';
 import React, { useContext, useRef } from 'react'
 import Draggable from 'react-draggable';
 import Link from 'next/link';
@@ -10,10 +10,6 @@ const ShowFolder = () => {
     const { infoFolder, closeFolder, proyects } = useContext(ShowFolderContext);
     // nodeRef evita el uso de findDOMNode (deprecado) dentro de react-draggable.
     const nodeRef = useRef<HTMLDivElement>(null);
-    const columnSize = useBreakpointValue({
-        base: "repeat(2, 1fr)", sm: "repeat(2, 1fr)", md: "repeat(4, 1fr)"
-    });
-    const rowSize = useBreakpointValue({ base: "1fr", sm: "1fr", md: "1fr" });
 
     return (
         <Draggable handle=".drag-handle" cancel=".no-drag" nodeRef={nodeRef}>
@@ -161,8 +157,9 @@ const ShowFolder = () => {
                     {proyects.length > 0 ? (
                         <Box p={2}>
                             <Grid
-                                templateColumns={columnSize}
-                                templateRows={rowSize}
+                                // Props responsivas resueltas por CSS (media queries): sin salto en la hidratación
+                                templateColumns={{ base: "repeat(2, 1fr)", md: "repeat(4, 1fr)" }}
+                                templateRows="1fr"
                                 gap={4}
                                 justifyContent="center"
                                 alignItems="center"

@@ -1,4 +1,4 @@
-import { useReducer } from 'react';
+import { useCallback, useMemo, useReducer } from 'react';
 import { Proyect, ShowFolderContext, showFolderReducer } from './';
 
 export interface ShowFolderState {
@@ -27,23 +27,27 @@ export const ShowFolderProvider = ({ children }: Props) => {
 
     const [state, dispatch] = useReducer(showFolderReducer, ShowFolder_INITIAL_STATE)
 
-    const openFolder = (title: string, description: string, proyects: Proyect[] = []) => {
+    // useCallback + useMemo: el value del contexto solo cambia cuando cambia el estado,
+    // así los consumidores no se re-renderizan cuando el Provider se re-renderiza por otro motivo.
+    const openFolder = useCallback((title: string, description: string, proyects: Proyect[] = []) => {
         dispatch({
             type: 'OPEN_FOLDER',
             payload: { title, description, proyects }
         })
-    }
+    }, [])
 
-    const closeFolder = () => {
+    const closeFolder = useCallback(() => {
         dispatch({ type: 'CLOSE_FOLDER' })
-    }
+    }, [])
+
+    const value = useMemo(() => ({
+        ...state,
+        openFolder,
+        closeFolder,
+    }), [state, openFolder, closeFolder])
 
     return (
-        <ShowFolderContext.Provider value={{
-            ...state,
-            openFolder,
-            closeFolder,
-        }}>
+        <ShowFolderContext.Provider value={value}>
             {children}
         </ShowFolderContext.Provider>
     )
