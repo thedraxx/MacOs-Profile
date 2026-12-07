@@ -1,39 +1,49 @@
 'use client'
 import { Box, Image, Text } from '@chakra-ui/react'
+import { motion } from 'framer-motion'
 import React from 'react'
 
-interface Props {
-    konamiCode: boolean
-}
+// GIF original del portfolio: fondo transparente y animado
+const MARIO_GIF = 'https://media.tenor.com/q0qduzwIc7cAAAAi/mario-8bit.gif'
 
-const KonamiCodePage = ({ konamiCode }: Props) => {
-    const marioGIF = '/mario.gif'
+const KonamiCodePage = () => {
     return (
-        <Box
-            position={"fixed"}
-            inset={0}
-            display={"flex"}
-            flexDirection={"column"}
-            justifyContent={"center"}
-            alignItems={"center"}
-            w={"100%"}
-            h={"100%"}
-            zIndex={1000}
-            bg={"rgba(0,0,0,0.8)"}
-            transition={"all 0.5s ease"}
-            pointerEvents={konamiCode ? "none" : "all"}
+        <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            style={{ position: 'fixed', inset: 0, zIndex: 1000 }}
         >
-            {/* El GIF local tiene fondo blanco: se muestra como una tarjeta redondeada */}
-            <Image
-                w={{ base: "70%", md: "auto" }}
-                maxW="360px"
-                borderRadius="24px"
-                boxShadow="0 24px 70px rgba(0, 0, 0, 0.5)"
-                src={marioGIF}
-                alt="Mario"
-                sx={{ imageRendering: "pixelated" }}
-            />
-        </Box>
+            <Box
+                w="100%"
+                h="100%"
+                display="flex"
+                flexDirection="column"
+                justifyContent="center"
+                alignItems="center"
+                bg="rgba(0, 0, 0, 0.8)"
+                backdropFilter="blur(6px)"
+                cursor="pointer"
+            >
+                <motion.div
+                    initial={{ scale: 0.6, y: 40 }}
+                    animate={{ scale: 1, y: 0 }}
+                    transition={{ type: 'spring', stiffness: 260, damping: 18 }}
+                >
+                    <Image
+                        src={MARIO_GIF}
+                        alt="Mario"
+                        w={{ base: '70vw', md: 'auto' }}
+                        maxW="320px"
+                        filter="drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5))"
+                    />
+                </motion.div>
+                <Text mt={6} fontSize="13px" color="whiteAlpha.700">
+                    Press any key or tap to close
+                </Text>
+            </Box>
+        </motion.div>
     )
 }
 
