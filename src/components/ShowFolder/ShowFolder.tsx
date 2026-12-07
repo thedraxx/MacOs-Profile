@@ -96,7 +96,6 @@ const ShowFolder = () => {
                         marginTop={1}
                     >
                         <Text
-                            className="chackraText card "
                             style={{
                                 color: "white",
                                 fontWeight: "bold",
