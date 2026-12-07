@@ -1,15 +1,17 @@
 'use client'
 import React, { useContext } from 'react';
 import { Box, Link, Text } from '@chakra-ui/react';
-import { SiCsharp, SiMicrosoftsqlserver, SiPostgresql } from 'react-icons/si'
+import { SiPostgresql } from 'react-icons/si'
+import { DiMsqlServer } from 'react-icons/di'
+import { TbBrandCSharp } from 'react-icons/tb'
 import { FaNodeJs, FaReact } from 'react-icons/fa'
 import { ChangeColorContext } from '@/components/context/ChangeColor';
 
 const TECHNOLOGIES = [
     { Icon: FaReact, title: 'React.js / React Native', href: 'https://es.react.dev/' },
-    { Icon: SiMicrosoftsqlserver, title: 'SQL Server', href: 'https://learn.microsoft.com/en-us/ssms/download-sql-server-management-studio-ssms', size: '70px' },
+    { Icon: DiMsqlServer, title: 'SQL Server', href: 'https://learn.microsoft.com/en-us/ssms/download-sql-server-management-studio-ssms', size: '70px' },
     { Icon: SiPostgresql, title: 'PostgreSQL', href: 'https://www.postgresql.org/' },
-    { Icon: SiCsharp, title: 'Microsoft .NET', href: 'https://dotnet.microsoft.com/es-es/' },
+    { Icon: TbBrandCSharp, title: 'Microsoft .NET', href: 'https://dotnet.microsoft.com/es-es/' },
     { Icon: FaNodeJs, title: 'Node.js', href: 'https://nodejs.org/en' },
 ];
 
