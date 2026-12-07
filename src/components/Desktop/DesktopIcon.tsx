@@ -1,6 +1,6 @@
 'use client'
 import React from 'react';
-import { Button, ButtonProps, GridItem, Text } from '@chakra-ui/react';
+import { Box, ButtonProps, Button, Text } from '@chakra-ui/react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -15,18 +15,17 @@ export interface DesktopIconProps {
 }
 
 const buttonStyles: ButtonProps = {
-    bg: "rgba(255, 255, 255, 0)",
-    padding: 10,
-    color: "white",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    flexDirection: "column",
-    _hover: {
-        background: "rgba(255, 255, 255, 0.699)",
-        color: "black",
-        borderRadius: "10px"
-    },
+    variant: 'unstyled',
+    role: 'group',
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    h: 'auto',
+    w: '96px',
+    py: 2,
+    color: 'white',
+    fontWeight: 'normal',
+    _focusVisible: { outline: '2px solid', outlineColor: 'blue.300', borderRadius: '8px' },
 };
 
 // El Button se renderiza directamente como <a> cuando es un enlace,
@@ -41,19 +40,29 @@ export const DesktopIcon = (props: DesktopIconProps) => {
     const { label, icon, onClick } = props;
 
     return (
-        <GridItem rowSpan={2} colSpan={1}>
-            <Button {...buttonStyles} {...getLinkProps(props)} onClick={onClick}>
-                <Image
-                    src={icon}
-                    alt=""
-                    width={55}
-                    height={55}
-                    style={{ objectFit: 'contain' }}
-                />
-                <Text marginTop={2} fontSize={12} textAlign="center">
-                    {label}
-                </Text>
-            </Button>
-        </GridItem>
+        <Button {...buttonStyles} {...getLinkProps(props)} onClick={onClick}>
+            {/* Recuadro de selección al pasar el mouse, como en el escritorio de macOS */}
+            <Box
+                p="6px"
+                borderRadius="8px"
+                transition="background .15s"
+                _groupHover={{ bg: 'rgba(0, 0, 0, 0.18)' }}
+            >
+                <Image src={icon} alt="" width={56} height={56} style={{ objectFit: 'contain' }} />
+            </Box>
+            <Text
+                mt="4px"
+                px="6px"
+                borderRadius="4px"
+                fontSize="12px"
+                fontWeight="600"
+                textAlign="center"
+                textShadow="0 1px 3px rgba(0, 0, 0, 0.6)"
+                transition="background .15s"
+                _groupHover={{ bg: '#0a64d6', textShadow: 'none' }}
+            >
+                {label}
+            </Text>
+        </Button>
     );
 };

@@ -10,7 +10,8 @@ const KonamiCodePage = ({ konamiCode }: Props) => {
     const marioGIF = '/mario.gif'
     return (
         <Box
-            position={"absolute"}
+            position={"fixed"}
+            inset={0}
             display={"flex"}
             flexDirection={"column"}
             justifyContent={"center"}
@@ -22,18 +23,15 @@ const KonamiCodePage = ({ konamiCode }: Props) => {
             transition={"all 0.5s ease"}
             pointerEvents={konamiCode ? "none" : "all"}
         >
+            {/* El GIF local tiene fondo blanco: se muestra como una tarjeta redondeada */}
             <Image
-                top={0}
-                left={0}
-                flex={"row"}
-                justifyContent={"center"}
-                alignItems={"center"}
-                w={"auto"}
-                h={"auto"}
-                zIndex={1000}
+                w={{ base: "70%", md: "auto" }}
+                maxW="360px"
+                borderRadius="24px"
+                boxShadow="0 24px 70px rgba(0, 0, 0, 0.5)"
                 src={marioGIF}
-                alt="logo"
-                transition={"all 0.5s ease"}
+                alt="Mario"
+                sx={{ imageRendering: "pixelated" }}
             />
         </Box>
     )
